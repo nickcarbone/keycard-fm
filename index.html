@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keycard FM — Global Hotel Radio</title>
+<meta name="description" content="Move from floor to floor across imagined hotel spaces around the world, each tuned to a live local radio station.">
+<meta name="theme-color" content="#0d0b09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0b09'/%3E%3Crect x='16' y='12' width='32' height='40' rx='4' fill='none' stroke='%23d4af6a' stroke-width='2.5'/%3E%3Cpath d='M16 24h32' stroke='%23d4af6a' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='38' r='3' fill='%23d4af6a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d0b09; --ink2:#15120e; --ink3:#1e1914;
+  --paper:#f2eadc; --soft:#cfc2ad; --muted:#8c806c;
+  --brass:#cfa968; --brass2:#ebd098; --brass-dim:rgba(207,169,104,.22);
+  --line:rgba(242,234,220,.1); --line2:rgba(242,234,220,.2);
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Jost", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:"JetBrains Mono", monospace;
+  --ease:cubic-bezier(.2,.75,.15,1);
+  --barh:92px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink);color:var(--paper);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.6;min-height:100vh;padding-bottom:var(--barh);overflow-x:hidden;
+  background:radial-gradient(120% 80% at 50% 0%, #19140f 0%, var(--ink) 65%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+::selection{background:var(--brass);color:var(--ink)}
+.wrap{max-width:1380px;margin:0 auto;padding:0 clamp(18px,3.5vw,48px)}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Header ---------- */
+header.top{position:sticky;top:0;z-index:30;background:rgba(13,11,9,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.key-badge{width:26px;height:36px;border:1px solid var(--brass);border-radius:3px;position:relative;display:grid;place-items:center;background:linear-gradient(145deg,rgba(207,169,104,.16),transparent)}
+.key-badge::before{content:"";position:absolute;top:6px;left:0;right:0;height:3px;background:var(--brass)}
+.key-badge span{font-family:var(--mono);font-size:8px;color:var(--brass2);margin-top:8px}
+.brand-text b{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:.03em;display:block;line-height:1}
+.brand-text i{font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
+
+.hdr-controls{display:flex;align-items:center;gap:18px}
+.pill-toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--line2);border-radius:20px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);transition:all .3s}
+.pill-toggle:hover{border-color:var(--brass);color:var(--paper)}
+.pill-toggle[aria-pressed="true"]{background:rgba(207,169,104,.14);border-color:var(--brass);color:var(--brass2)}
+.pill-toggle .led{width:6px;height:6px;border-radius:50%;background:var(--muted);transition:all .3s}
+.pill-toggle[aria-pressed="true"] .led{background:var(--brass2);box-shadow:0 0 8px var(--brass)}
+.yourtime{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.yourtime span{color:var(--paper)}
+
+/* ---------- Architectural Cutaway & Elevator ---------- */
+.lobby-stage{padding:clamp(22px,3.5vw,40px) 0 48px}
+.stage-grid{display:grid;grid-template-columns:300px 1fr;gap:clamp(20px,3vw,36px);align-items:start}
+
+/* Brass Elevator Panel */
+.elevator{background:linear-gradient(180deg,#1a1510 0%,#120e0b 100%);border:1px solid var(--brass-dim);border-radius:4px;padding:22px;position:sticky;top:92px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.elev-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.dial{background:#090806;border:1px solid var(--brass-dim);border-radius:3px;padding:8px 14px;text-align:center;min-width:86px}
+.dial small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.dial strong{font-family:var(--mono);font-size:24px;font-weight:400;color:var(--brass2);letter-spacing:.08em;display:block;line-height:1.1;margin-top:2px}
+.elev-hint{font-size:11.5px;color:var(--muted);line-height:1.4;max-width:145px}
+
+.floor-list{display:flex;flex-direction:column;gap:8px;margin:18px 0}
+.floor-btn{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.015);text-align:left;transition:all .28s var(--ease)}
+.floor-btn:hover{border-color:var(--brass-dim);background:rgba(207,169,104,.06);transform:translateX(3px)}
+.floor-btn.active{border-color:var(--brass);background:linear-gradient(90deg,rgba(207,169,104,.18),rgba(207,169,104,.04))}
+.floor-num{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--soft);transition:all .3s}
+.floor-btn.active .floor-num{border-color:var(--brass2);background:var(--brass);color:var(--ink);font-weight:500;box-shadow:0 0 14px rgba(207,169,104,.45)}
+.floor-info b{display:block;font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.1;color:var(--paper)}
+.floor-info span{font-size:11px;color:var(--muted)}
+.floor-ct{font-family:var(--mono);font-size:10px;color:var(--muted)}
+
+.concierge-pick{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.pick-card{margin-top:10px;width:100%;text-align:left;padding:12px;border:1px solid var(--brass-dim);border-radius:3px;background:rgba(207,169,104,.05);transition:all .3s}
+.pick-card:hover{border-color:var(--brass);background:rgba(207,169,104,.11)}
+.pick-card .eyebrow{color:var(--brass2)}
+.pick-card b{display:block;font-family:var(--serif);font-size:20px;margin:2px 0}
+.pick-card span{font-size:11.5px;color:var(--soft)}
+
+/* Floor Showcase & Locale Cards */
+.floor-stage{min-width:0}
+.floor-banner{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.floor-banner h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.5vw,56px);line-height:1}
+.floor-banner h1 em{font-style:italic;color:var(--brass2)}
+.floor-banner p{max-width:34em;color:var(--soft);font-size:14.5px;margin-top:6px}
+.kbd-legend{display:flex;gap:10px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+.kbd-legend kbd{padding:2px 6px;border:1px solid var(--line2);border-radius:3px;color:var(--soft);background:var(--ink2)}
+
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+
+/* ---------- Locale Visual Frame ---------- */
+.locale-frame{position:relative;overflow:hidden;border-radius:3px;background:var(--a,#1d1712);aspect-ratio:16/10;isolation:isolate;--light:.5}
+.locale-frame .sky{position:absolute;inset:0;z-index:0;transition:opacity 1.5s var(--ease);
+  background:
+    radial-gradient(85% 75% at 75% 22%, var(--b,#e0c48f), transparent 68%),
+    linear-gradient(180deg, color-mix(in srgb, var(--b) calc(var(--light)*38%), var(--a)) 0%, var(--a) 100%)}
+.locale-frame .ai-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity 1s var(--ease),transform 8s var(--ease);filter:brightness(calc(.62 + var(--light)*.42)) contrast(1.04)}
+.locale-frame .ai-photo.loaded{opacity:.92}
+.card:hover .locale-frame .ai-photo.loaded{transform:scale(1.04)}
+.locale-frame svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:2;color:var(--b);opacity:calc(.55 + (1 - var(--light))*.3);transition:opacity 1.5s}
+.locale-frame svg.scene *{vector-effect:non-scaling-stroke}
+.locale-frame .vignette{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(10,8,6,.15) 0%,rgba(10,8,6,.1) 45%,rgba(10,8,6,.78) 100%)}
+.locale-frame .window-glow{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:calc((1 - var(--light))*.45);background:radial-gradient(circle at 50% 60%, var(--b), transparent 65%);mix-blend-mode:screen}
+
+/* Room Card */
+.card{display:flex;flex-direction:column;text-align:left;background:var(--ink2);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .4s var(--ease),border-color .4s,box-shadow .4s}
+.card:hover{transform:translateY(-3px);border-color:var(--brass-dim);box-shadow:0 16px 36px rgba(0,0,0,.45)}
+.card.current{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass),0 18px 40px rgba(0,0,0,.55)}
+.card.closed .locale-frame{filter:saturate(.6) brightness(.78)}
+.card .hud-top{position:absolute;z-index:4;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center}
+.room-no{font-family:var(--mono);font-size:10px;letter-spacing:.16em;padding:3px 8px;background:rgba(13,11,9,.72);backdrop-filter:blur(6px);border:1px solid var(--line2);border-radius:2px;color:var(--brass2)}
+.local-clock{font-family:var(--mono);font-size:11px;padding:3px 8px;background:rgba(13,11,9,.72);backdrop-filter:blur(6px);border-radius:2px;color:var(--paper)}
+.card .hud-bot{position:absolute;z-index:4;bottom:10px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-end}
+.card .city-tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(242,234,220,.88)}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card-body h3{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.15;color:var(--paper)}
+.card-body .mood-line{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--brass2);margin-top:2px}
+.card-body .station-line{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--brass2);margin-right:7px;box-shadow:0 0 8px var(--brass)}
+.dot.off{background:transparent;border:1px solid var(--muted);box-shadow:none}
+
+/* ---------- Full-Screen Room View ---------- */
+.room{position:fixed;inset:0;z-index:40;display:flex;opacity:0;visibility:hidden;transition:opacity .7s var(--ease),visibility 0s .7s;background:var(--ink)}
+.room.show{opacity:1;visibility:visible;transition:opacity .7s var(--ease)}
+.room-bg{position:absolute;inset:0;z-index:0}
+.room-bg .locale-frame{width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+.room-bg .locale-frame .vignette{background:
+  linear-gradient(90deg,rgba(10,8,6,.9) 0%,rgba(10,8,6,.55) 52%,rgba(10,8,6,.22) 100%),
+  linear-gradient(0deg,rgba(10,8,6,.85) 0%,rgba(10,8,6,.15) 55%,rgba(10,8,6,.55) 100%)}
+.room .drift{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(45% 40% at 68% 38%,var(--b),transparent 70%);opacity:.14;animation:drift 34s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-12%,10%) scale(1.2)}}
+
+.room-in{position:relative;z-index:3;width:100%;height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:24px;padding:calc(22px + env(safe-area-inset-top)) clamp(22px,5vw,68px) calc(var(--barh) + 28px)}
+.room-top{display:flex;justify-content:space-between;align-items:center;gap:16px;transition:opacity 1s}
+.back{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);padding:8px 14px;border:1px solid var(--line2);border-radius:3px;background:rgba(13,11,9,.55);backdrop-filter:blur(8px)}
+.back:hover{color:var(--paper);border-color:var(--brass)}
+.room-nav-pills{display:flex;align-items:center;gap:8px}
+.ib{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--soft);border:1px solid transparent;transition:all .25s}
+.ib:hover{color:var(--paper);background:rgba(242,234,220,.08);border-color:var(--line2)}
+.ib svg{width:17px;height:17px}
+
+.room-main{margin-top:auto;max-width:780px}
+.room-kicker{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.room-kicker .key-tag{font-family:var(--mono);font-size:11px;letter-spacing:.18em;padding:4px 10px;border:1px solid var(--brass);color:var(--brass2);border-radius:2px;background:rgba(13,11,9,.6)}
+.room-kicker .where{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.room-main .clock{font-family:var(--serif);font-size:clamp(54px,7.5vw,104px);line-height:.95;margin:14px 0 6px;font-weight:400}
+.room-main h2{font-family:var(--serif);font-weight:400;font-style:italic;font-size:clamp(34px,4.4vw,56px);line-height:1.05;color:var(--brass2)}
+
+.wavewrap{position:relative;margin:16px calc(-1 * clamp(22px,5vw,68px)) 0;height:clamp(100px,16vh,165px);transition:height 1.4s var(--ease)}
+.wavewrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wavecap{position:absolute;left:clamp(22px,5vw,68px);bottom:0;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);transition:opacity 1s}
+
+.room-detail{transition:opacity 1s}
+.room-main p.blurb{font-family:var(--serif);font-size:clamp(19px,1.65vw,22px);line-height:1.5;color:var(--soft);margin-top:16px;max-width:34em}
+
+/* Acoustic Controls: Door Ajar + Station Switcher */
+.room-console{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:680px}
+.console-box{background:rgba(13,11,9,.68);backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:4px;padding:16px 18px}
+.door-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.door-row b{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--paper)}
+.door-row span{font-family:var(--mono);font-size:10px;color:var(--brass2)}
+.door-desc{font-size:12px;color:var(--muted);margin-top:8px}
+
+.src{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line)}
+.src:first-of-type{border-top:0;padding-top:4px}
+.src .rad{width:8px;height:8px;border-radius:50%;border:1px solid var(--muted)}
+.src.on .rad{background:var(--brass2);border-color:var(--brass2);box-shadow:0 0 8px var(--brass)}
+.src .n{font-size:13.5px;color:var(--paper)}
+.src .n small{display:block;font-size:11px;color:var(--muted)}
+.src .s{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass2)}
+.src .s.bad{color:#e09a7a}
+
+.notice{margin-top:16px;padding:12px 16px;border-left:2px solid var(--brass);background:rgba(13,11,9,.65);font-size:13.5px;color:var(--soft);max-width:680px}
+.notice:empty{display:none}
+.room.ambient .room-detail,.room.ambient .room-top,.room.ambient .wavecap{opacity:0;pointer-events:none}
+.room.ambient{cursor:none}
+.room.ambient .wavewrap{height:clamp(160px,32vh,320px)}
+
+/* ---------- Tactile Keycard Player Bar ---------- */
+.player{position:fixed;z-index:50;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:rgba(13,11,9,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--brass-dim)}
+.player .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) auto minmax(0,1fr);align-items:center;gap:16px;padding-top:12px;padding-bottom:12px}
+.keycard-dock{display:flex;align-items:center;gap:14px;min-width:0;text-align:left;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.02);transition:border-color .3s}
+.keycard-dock:hover{border-color:var(--brass)}
+.keycard-visual{width:46px;height:56px;flex:none;border-radius:3px;border:1px solid var(--brass);background:linear-gradient(155deg,#241c13,#110d09);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:5px;overflow:hidden}
+.keycard-visual::before{content:"";height:4px;background:var(--brass);margin:0 -5px}
+.keycard-visual span{font-family:var(--mono);font-size:9px;color:var(--brass2);letter-spacing:.05em}
+.np-info{min-width:0}
+.np-info b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np-info .sub{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.np-info .sub em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+#miniViz{width:28px;height:12px;flex:none;display:none}
+.playing #miniViz{display:block}
+
+.ctrls{display:flex;align-items:center;gap:10px}
+.ib.play{width:52px;height:52px;border:1px solid var(--brass);color:var(--paper);background:rgba(207,169,104,.08)}
+.ib.play:hover{background:var(--brass);color:var(--ink)}
+
+.right{display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.volgrp{display:flex;align-items:center;gap:8px}
+.vol{-webkit-appearance:none;appearance:none;background:transparent;width:110px;height:28px;cursor:pointer;--v:80%}
+.vol::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,var(--brass) var(--v),var(--line2) var(--v))}
+.vol::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--brass2);margin-top:-5.5px;box-shadow:0 0 0 3px rgba(207,169,104,.2)}
+.vol::-moz-range-track{height:2px;background:var(--line2)}
+.vol::-moz-range-progress{height:2px;background:var(--brass)}
+.vol::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--brass2);border:0}
+.srcbtn{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding:8px 12px;border:1px solid var(--line2);border-radius:3px}
+.srcbtn:hover{border-color:var(--brass);color:var(--paper)}
+
+@media (max-width:940px){
+  .stage-grid{grid-template-columns:1fr}
+  .elevator{position:static}
+  .floor-list{display:grid;grid-template-columns:repeat(3,1fr)}
+  .room-console{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .floor-list{grid-template-columns:repeat(2,1fr)}
+  .yourtime,.kbd-legend{display:none}
+  .player .wrap{grid-template-columns:1fr auto}
+  .right{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <div class="key-badge"><span>FM</span></div>
+      <div class="brand-text"><b>Keycard FM</b><i>Global Hotel Acoustics</i></div>
+    </a>
+    <div class="hdr-controls">
+      <button class="pill-toggle" id="lightSyncBtn" aria-pressed="true" title="Automatically adjust window light and sky color to each city's local time">
+        <span class="led"></span>Lighting Sync
+      </button>
+      <div class="yourtime">Local <span id="yourTime">--:--</span></div>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="lobby-stage">
+  <div class="wrap">
+    <div class="stage-grid">
+      <!-- Brass Elevator Panel -->
+      <aside class="elevator" aria-label="Hotel Elevator Directory">
+        <div class="elev-head">
+          <div class="dial">
+            <small>Floor</small>
+            <strong id="floorDial">02</strong>
+          </div>
+          <p class="elev-hint">Select a floor to inspect spaces &amp; tune in.</p>
+        </div>
+
+        <div class="floor-list" id="floorList"></div>
+
+        <div class="concierge-pick">
+          <div class="eyebrow">Concierge Desk · Open Now</div>
+          <button class="pick-card" id="conciergePick"></button>
+        </div>
+      </aside>
+
+      <!-- Active Floor Cutaway -->
+      <section class="floor-stage" aria-live="polite">
+        <div class="floor-banner">
+          <div>
+            <div class="eyebrow" id="floorEyebrow">Floor 02 · After Hours</div>
+            <h1 id="floorHeading">The <em>Bar</em></h1>
+            <p id="floorDesc"></p>
+          </div>
+          <div class="kbd-legend">
+            <span><kbd>↑</kbd><kbd>↓</kbd> Floors</span>
+            <span><kbd>←</kbd><kbd>→</kbd> Rooms</span>
+            <span><kbd>Space</kbd> Play</span>
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Full-Screen Room View -->
+<div class="room" id="room" aria-hidden="true">
+  <div class="room-bg" id="roomBg"></div>
+  <div class="drift"></div>
+  <div class="room-in">
+    <div class="room-top">
+      <button class="back" id="roomBack">← Step into the Hallway</button>
+      <div class="room-nav-pills">
+        <button class="back" id="prevRoomBtn" title="Previous room on floor">← Prev</button>
+        <button class="back" id="nextRoomBtn" title="Next room on floor">Next →</button>
+        <button class="ib" id="fsBtn" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 18 18"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4" fill="none" stroke="currentColor"/></svg></button>
+      </div>
+    </div>
+
+    <div class="room-main">
+      <div class="room-kicker">
+        <span class="key-tag" id="roomKeyTag">RM 201</span>
+        <span class="where" id="roomWhere"></span>
+      </div>
+      <div class="clock" id="roomClock"></div>
+      <h2 id="roomName"></h2>
+
+      <div class="wavewrap">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="wavecap" id="waveCap"></div>
+      </div>
+
+      <div class="room-detail">
+        <p class="blurb" id="roomBlurb"></p>
+        <div class="notice" id="roomNotice"></div>
+
+        <div class="room-console">
+          <div class="console-box" id="roomSources"></div>
+
+          <div class="console-box">
+            <div class="door-row">
+              <b>Door Ajar</b>
+              <span id="ajarVal">25%</span>
+            </div>
+            <input class="vol" id="ajarSlider" type="range" min="0" max="100" value="25" style="width:100%;--v:25%" aria-label="Ambient room atmosphere">
+            <p class="door-desc" id="ajarDesc">Blends live architectural room tone into the broadcast.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tactile Keycard Player Bar -->
+<div class="player" id="player">
+  <div class="wrap">
+    <button class="keycard-dock" id="npOpen" aria-label="Open active room">
+      <div class="keycard-visual" id="keyVisual">
+        <span id="keyRoomNum">---</span>
+        <span style="font-size:7px;opacity:.7">KEYCARD</span>
+      </div>
+      <div class="np-info">
+        <b id="npTitle">Insert Keycard</b>
+        <div class="sub"><canvas id="miniViz" aria-hidden="true"></canvas><em id="npSubText">Select any room to enter</em></div>
+      </div>
+    </button>
+
+    <div class="ctrls">
+      <button class="ib play" id="playBtn" aria-label="Play"><svg viewBox="0 0 16 16" id="playIcon"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg></button>
+    </div>
+
+    <div class="right">
+      <div class="volgrp">
+        <button class="ib" id="muteBtn" aria-label="Mute"><svg viewBox="0 0 18 18" id="muteIcon"></svg></button>
+        <input class="vol" id="vol" type="range" min="0" max="100" value="80" aria-label="Master Volume">
+      </div>
+      <button class="srcbtn" id="srcBtn" hidden>Switch Feed</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const HLS_JS = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
+
+const FLOORS = [
+  { id:"rooftop",  num:"06", label:"Rooftop",  sub:"Skyline & Night Air", ambient:"High-altitude wind & distant city hum",
+    line:"High above the street grid, where the air cools and the horizon lights up." },
+  { id:"poolside", num:"05", label:"Poolside", sub:"Sun Deck & Cabanas",  ambient:"Gentle water lap & warm afternoon breeze",
+    line:"Sun-bleached stone, shade canopies, and unhurried afternoons." },
+  { id:"bar",      num:"04", label:"The Bar",  sub:"Low Light & Vinyl",   ambient:"Warm room murmur & subtle vinyl crackle",
+    line:"Velvet booths, dim brass lamps, and late-night frequencies." },
+  { id:"cafe",     num:"03", label:"The Café", sub:"Terrace & Morning",   ambient:"Soft rain on glass & porcelain clink",
+    line:"Corner tables, morning papers, and espresso steam." },
+  { id:"lobby",    num:"01", label:"Lobby",    sub:"Grand Atrium",        ambient:"Vast marble atrium resonance",
+    line:"Arrivals, departures, and tall windows watching the city turn." },
+  { id:"seaside",  num:"B1", label:"Seaside",  sub:"Shoreline & Pier",    ambient:"Slow Atlantic/Pacific surf wash",
+    line:"Steps down to the water's edge, where the tide keeps time." }
+];
+
+const h = (o,c) => [Math.round(o*60), Math.round(c*60)];
+
+/* Drop AI-generated room visuals into assets/rooms/<id>.jpg and they will auto-fade in over the procedural architectural scene */
+const ROOMS = [
+  /* LOBBY */
+  { id:"vienna-hall", roomNo:"101", type:"lobby", name:"The Winter Hall", city:"Vienna", country:"Austria", tz:"Europe/Vienna",
+    hours:null, a:"#3a2a1e", b:"#e8c48a", mood:"Hushed and gilded",
+    blurb:"A lobby built for arrivals by carriage, with marble underfoot and chandeliers lit by four in the afternoon. Radio Klassik Stephansdom plays from Vienna.",
+    sources:[
+      {name:"Radio Klassik Stephansdom", place:"Vienna", url:"https://radioklassikstephansdom.ice.infomaniak.ch/radioklassikstephansdom.mp3"},
+      {name:"Ö1 · ORF", place:"Vienna", url:"https://orf-live.ors-shoutcast.at/oe1-q2a"} ]},
+  { id:"zurich-hall", roomNo:"102", type:"lobby", name:"The Lakeside Hall", city:"Zürich", country:"Switzerland", tz:"Europe/Zurich",
+    hours:null, a:"#1f2a33", b:"#cfd8dc", mood:"Composed and bright",
+    blurb:"Tall windows give onto the lake as it turns silver at dusk. Radio Swiss Classic keeps the room at an even temperature.",
+    sources:[
+      {name:"Radio Swiss Classic", place:"SRG SSR", url:"https://stream.srg-ssr.ch/m/rsc_de/mp3_128"},
+      {name:"Radio Swiss Jazz", place:"SRG SSR", url:"https://stream.srg-ssr.ch/srgssr/rsj/aac/192"} ]},
+  { id:"istanbul-galata", roomNo:"103", type:"lobby", name:"Salon Galata", city:"Istanbul", country:"Türkiye", tz:"Europe/Istanbul",
+    hours:null, a:"#26191a", b:"#d9a46c", mood:"Ornate and contemplative",
+    blurb:"A domed salon above the Golden Horn, where tea arrives in tulip glasses and the old tram rattles along İstiklal outside.",
+    sources:[
+      {name:"TRT Nağme", place:"TRT, Türkiye", url:"https://rd-trtnagme.medya.trt.com.tr/master.m3u8", hls:true},
+      {name:"TRT Türkü", place:"TRT, Türkiye", url:"https://rd-trtturku.medya.trt.com.tr/master_128.m3u8", hls:true} ]},
+  { id:"beirut-achrafieh", roomNo:"104", type:"lobby", name:"Salon Achrafieh", city:"Beirut", country:"Lebanon", tz:"Asia/Beirut",
+    hours:null, a:"#221a14", b:"#e2b47c", mood:"Cosmopolitan and warm",
+    blurb:"Tall arched windows in Achrafieh, coffee scented with cardamom and conversation that slips easily between languages.",
+    sources:[
+      {name:"Voice of Lebanon", place:"Beirut", url:"https://l3.itworkscdn.net/itwaudio/9054/stream"},
+      {name:"Sawt El Ghad", place:"Beirut", url:"https://l3.itworkscdn.net/itwaudio/9030/stream"} ]},
+  { id:"montreal-salon", roomNo:"105", type:"lobby", name:"Salon des Neiges", city:"Montréal", country:"Canada", tz:"America/Toronto",
+    hours:null, a:"#22262e", b:"#dfe6ee", mood:"Warm against the cold",
+    blurb:"Snow banks up against the windows while the fire does its work. ICI Musique plays from Montréal in French.",
+    sources:[
+      {name:"ICI Musique", place:"Radio-Canada", url:"https://rcavliveaudio.akamaized.net/hls/live/2006979/M-7QMTL0_MTL/master.m3u8", hls:true} ]},
+
+  /* BAR */
+  { id:"ny-lowroom", roomNo:"401", type:"bar", name:"The Low Room", city:"New York", country:"United States", tz:"America/New_York",
+    hours:h(17,2), a:"#1a1412", b:"#c0703f", mood:"Dark and intimate",
+    blurb:"Down a half-flight from the lobby, with oxblood leather and a bartender who never rushes you. WBGO sends the jazz over from across the river.",
+    sources:[
+      {name:"WBGO Jazz 88.3", place:"Newark / NYC", url:"https://ais-sa8.cdnstream1.com/3629_128.mp3"},
+      {name:"Jazz24", place:"KNKX", url:"https://knkx-live-a.edge.audiocdn.com/6285_128k"} ]},
+  { id:"paris-bar", roomNo:"402", type:"bar", name:"Bar d'Hiver", city:"Paris", country:"France", tz:"Europe/Paris",
+    hours:h(18,2), a:"#24161a", b:"#c98a6a", mood:"Polished and late",
+    blurb:"Mahogany panelling, and a pianist's stool left empty after midnight. TSF Jazz takes over where the piano stops.",
+    sources:[
+      {name:"TSF Jazz", place:"Paris", url:"https://tsfjazz.ice.infomaniak.ch/tsfjazz-high.mp3"},
+      {name:"FIP Jazz", place:"Radio France", url:"https://icecast.radiofrance.fr/fipjazz-hifi.aac"} ]},
+  { id:"london-backroom", roomNo:"403", type:"bar", name:"The Back Room", city:"London", country:"United Kingdom", tz:"Europe/London",
+    hours:h(19,2), a:"#17161b", b:"#b9a2d0", mood:"Low-lit and in the know",
+    blurb:"Behind a Dalston restaurant, a low room with a serious sound system and a crowd that came for the DJ.",
+    sources:[
+      {name:"NTS 1", place:"London", url:"https://stream-relay-geo.ntslive.net/stream"},
+      {name:"NTS 2", place:"London", url:"https://stream-relay-geo.ntslive.net/stream2"} ]},
+  { id:"berlin-landwehr", roomNo:"404", type:"bar", name:"Bar Landwehr", city:"Berlin", country:"Germany", tz:"Europe/Berlin",
+    hours:h(21,5), a:"#15181a", b:"#9fb3a8", mood:"Spare and nocturnal",
+    blurb:"A canal-side room in Kreuzberg, all concrete and candlelight, where nobody arrives before eleven.",
+    sources:[
+      {name:"FluxFM", place:"Berlin", url:"https://streams.fluxfm.de/live/mp3-320/audio/"},
+      {name:"FluxFM Chillout", place:"Berlin", url:"https://fluxmusic.api.radiosphere.io/channels/electronic-chillout/stream.mp3?quality=10"} ]},
+  { id:"nola-courtyard", roomNo:"405", type:"bar", name:"The Courtyard", city:"New Orleans", country:"United States", tz:"America/Chicago",
+    hours:h(15,2), a:"#1d1a12", b:"#c9a25a", mood:"Humid and easy",
+    blurb:"Iron balconies in the French Quarter drip with ferns above a fountain. WWOZ is the house band.",
+    sources:[
+      {name:"WWOZ 90.7", place:"New Orleans", url:"https://wwoz-sc.streamguys1.com/wwoz-hi.mp3"} ]},
+  { id:"lagos-ikoyi", roomNo:"406", type:"bar", name:"Bar Ikoyi", city:"Lagos", country:"Nigeria", tz:"Africa/Lagos",
+    hours:h(19,3), a:"#1b1610", b:"#e8b04f", mood:"Loud and glamorous",
+    blurb:"A lagoon-side bar in Ikoyi where the evening starts late and runs later. Cool FM plays Afrobeats from Lagos.",
+    sources:[
+      {name:"Cool FM 96.9", place:"Lagos", url:"https://coolfmlagos969-atunwadigital.streamguys1.com/coolfmlagos969"},
+      {name:"Rhythm 93.7", place:"Lagos", url:"https://rhythmfmlagos-atunwadigital.streamguys1.com/rhythmfmlagos"} ]},
+
+  /* ROOFTOP */
+  { id:"hk-49", roomNo:"601", type:"rooftop", name:"Terrace Forty-Nine", city:"Hong Kong", country:"China", tz:"Asia/Hong_Kong",
+    hours:h(17,1), a:"#101a24", b:"#e0a46a", mood:"Lofty and glittering",
+    blurb:"Forty-nine floors above Central, with the harbour below and the Star Ferry crossing in the dark.",
+    sources:[
+      {name:"RTHK Radio 2", place:"Hong Kong", url:"https://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/index_56_a-p.m3u8", hls:true},
+      {name:"RTHK Radio 4", place:"Hong Kong", url:"https://rthkradio4-live.akamaized.net/hls/live/2040080/radio4/master.m3u8", hls:true} ]},
+  { id:"bangkok-sathorn", roomNo:"602", type:"rooftop", name:"The Sathorn Terrace", city:"Bangkok", country:"Thailand", tz:"Asia/Bangkok",
+    hours:h(17,1), a:"#14181f", b:"#e7a77a", mood:"Humid and luminous",
+    blurb:"Sixty floors over the Chao Phraya, where the river traffic glows and the air never quite cools.",
+    sources:[
+      {name:"Cool Fahrenheit 93", place:"Bangkok", url:"https://coolism-web3rd.cdn.byteark.com/stream/1/"} ]},
+  { id:"cdmx-azotea", roomNo:"603", type:"rooftop", name:"La Azotea", city:"Mexico City", country:"Mexico", tz:"America/Mexico_City",
+    hours:h(17,0), a:"#2a1a14", b:"#e39a6c", mood:"Amber and convivial",
+    blurb:"Terracotta pots and jacarandas on a roof in Roma Norte, with mezcal poured slowly as the city turns amber.",
+    sources:[
+      {name:"XEB · La B Grande", place:"Mexico City", url:"https://s2.mexside.net/8024/stream"},
+      {name:"Tropicalísima 660", place:"Mexico City", url:"https://s2.mexside.net/8030/stream"} ]},
+  { id:"athens-terrace", roomNo:"604", type:"rooftop", name:"The Marble Terrace", city:"Athens", country:"Greece", tz:"Europe/Athens",
+    hours:h(18,1), a:"#1f2124", b:"#e8d7b0", mood:"Balmy and ancient",
+    blurb:"Whitewashed parapets face the Acropolis as it lights up at dusk. ERT Kosmos plays across the terrace.",
+    sources:[
+      {name:"ERT Kosmos", place:"Athens", url:"https://radiostreaming.ert.gr/ert-kosmos"},
+      {name:"ERT Deftero", place:"Athens", url:"https://radiostreaming.ert.gr/ert-deftero"} ]},
+  { id:"la-sunset", roomNo:"605", type:"rooftop", name:"The Sunset Roof", city:"Los Angeles", country:"United States", tz:"America/Los_Angeles",
+    hours:h(16,0), a:"#2a1d1c", b:"#f0a273", mood:"Golden and loose",
+    blurb:"A fire pit glows on the roof as the hills above Sunset Boulevard go pink. KCRW Eclectic 24 streams from Santa Monica.",
+    sources:[
+      {name:"KCRW Eclectic 24", place:"Santa Monica", url:"https://streams.kcrw.com/e24_mp3"} ]},
+
+  /* CAFÉ */
+  { id:"paris-matin", roomNo:"301", type:"cafe", name:"Café du Matin", city:"Paris", country:"France", tz:"Europe/Paris",
+    hours:h(7,23), a:"#262019", b:"#e9cf9e", mood:"Bright and curious",
+    blurb:"A corner terrace with wicker chairs facing the street, open from the first croissant. FIP plays from Radio France.",
+    sources:[
+      {name:"FIP", place:"Radio France", url:"https://icecast.radiofrance.fr/fip-hifi.aac"},
+      {name:"FIP Monde", place:"Radio France", url:"https://icecast.radiofrance.fr/fipworld-hifi.aac"} ]},
+  { id:"lisbon-azulejo", roomNo:"302", type:"cafe", name:"Café Azulejo", city:"Lisbon", country:"Portugal", tz:"Europe/Lisbon",
+    hours:h(8,22), a:"#1a2230", b:"#e7d3a4", mood:"Sunlit and gentle",
+    blurb:"Blue-and-white tiles behind a marble counter in Príncipe Real, and pastéis still warm from the oven.",
+    sources:[
+      {name:"Antena 1 · RTP", place:"Lisbon", url:"https://streaming-live.rtp.pt/liveradio/antena180a/playlist.m3u8", hls:true},
+      {name:"Antena 2 · RTP", place:"Lisbon", url:"https://radiocast.rtp.pt/antena280a.mp3"} ]},
+  { id:"reykjavik-hofn", roomNo:"303", type:"cafe", name:"Kaffi Höfn", city:"Reykjavík", country:"Iceland", tz:"Atlantic/Reykjavik",
+    hours:h(8,22), a:"#172126", b:"#b8d3d6", mood:"Cosy and Nordic",
+    blurb:"A warm café by the old harbour, wool jumpers on the chair backs and the winter light gone by four.",
+    sources:[
+      {name:"Rás 2 · RÚV", place:"Reykjavík", url:"https://ruv-radio-live.akamaized.net/streymi/ras2/ras2.m3u8", hls:true},
+      {name:"Rás 1 · RÚV", place:"Reykjavík", url:"https://ruv-radio-live.akamaized.net/streymi/ras1/ras1.m3u8", hls:true} ]},
+  { id:"sp-jardins", roomNo:"304", type:"cafe", name:"Café Jardins", city:"São Paulo", country:"Brazil", tz:"America/Sao_Paulo",
+    hours:h(7,21), a:"#18211a", b:"#b9c98a", mood:"Leafy and urbane",
+    blurb:"A shaded corner in Jardins where the espresso is strong and conversations run long. Nova Brasil FM plays MPB.",
+    sources:[
+      {name:"Nova Brasil FM", place:"São Paulo", url:"https://playerservices.streamtheworld.com/api/livestream-redirect/NOVABRASIL_SpAAC.aac"} ]},
+
+  /* POOLSIDE */
+  { id:"maui-lanai", roomNo:"501", type:"poolside", name:"The Lānai Pool", city:"Maui", country:"Hawaiʻi", tz:"Pacific/Honolulu",
+    hours:h(8,19), a:"#13252a", b:"#f2c590", mood:"Slow and sun-warmed",
+    blurb:"A pool shaded by monkeypod trees on Maui's west shore, with Lānaʻi and Molokaʻi on the horizon.",
+    sources:[
+      {name:"KPOA 93.5", place:"Maui", url:"https://pacificmedia.cdnstream1.com/2794_64.aac"} ]},
+  { id:"syd-baths", roomNo:"502", type:"poolside", name:"The Harbour Baths", city:"Sydney", country:"Australia", tz:"Australia/Sydney",
+    hours:h(7,19), a:"#122129", b:"#9fd0d8", mood:"Breezy and bright",
+    blurb:"A saltwater pool cut into the rocks, with the harbour ferries going about their business beyond.",
+    sources:[
+      {name:"Double J", place:"ABC, Sydney", url:"https://streaming.abc-cdn.net.au/audio/hls/doublejnsw.m3u8?source=web", hls:true} ]},
+  { id:"ibiza-blanca", roomNo:"503", type:"poolside", name:"Piscina Blanca", city:"Ibiza", country:"Spain", tz:"Europe/Madrid",
+    hours:h(10,20), a:"#1f2627", b:"#f1e6cf", mood:"Drowsy and white",
+    blurb:"Whitewashed walls around a pool where lunch quietly becomes the afternoon.",
+    sources:[
+      {name:"Café del Mar · Calm", place:"Ibiza", url:"https://streamer.radio.co/sb748f24ad/listen"} ]},
+
+  /* SEASIDE */
+  { id:"rio-quiosque", roomNo:"001", type:"seaside", name:"Quiosque Ipanema", city:"Rio de Janeiro", country:"Brazil", tz:"America/Sao_Paulo",
+    hours:h(8,0), a:"#13262a", b:"#f0c27a", mood:"Sandy and carefree",
+    blurb:"A beach kiosk near Posto 9, with the Dois Irmãos peaks at the far end of the sand.",
+    sources:[
+      {name:"Rádio Nacional", place:"Rio de Janeiro", url:"https://radionacionalrio-stream.ebc.com.br/ebc/radionacionalriodejaneiro/playlist.m3u8", hls:true} ]},
+  { id:"negril-cliffs", roomNo:"002", type:"seaside", name:"The Cliff Deck", city:"Negril", country:"Jamaica", tz:"America/Jamaica",
+    hours:h(11,1), a:"#132522", b:"#f2b260", mood:"Golden and unhurried",
+    blurb:"Rock cliffs above clear water on Jamaica's west end, where the sunset gets a round of applause.",
+    sources:[
+      {name:"Fame 95 FM", place:"Kingston", url:"https://stream.zeno.fm/wbsd59gcgy5tv"} ]},
+  { id:"riviera-lido", roomNo:"003", type:"seaside", name:"Lido Levante", city:"Portofino", country:"Italy", tz:"Europe/Rome",
+    hours:h(10,1), a:"#142430", b:"#e9c88f", mood:"Sleek and sunlit",
+    blurb:"Striped umbrellas in tidy rows on the Ligurian coast, above a sea as flat as glass.",
+    sources:[
+      {name:"Radio Monte Carlo", place:"Milan", url:"https://icy.unitedradio.it/RMC.aac"} ]}
+];
+
+/* ---------- Architectural Locale Scenes (Procedural + AI Photo Auto-Hook) ---------- */
+const S = 'fill="none" stroke="currentColor" stroke-width="1.1"';
+const SCENES = {
+  lobby: `<svg class="scene" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+    ${[60,180,300,420].map(x=>`<path ${S} d="M${x} 360V170a60 60 0 0 1 120 0v190"/><path ${S} opacity=".45" d="M${x+14} 360V172a46 46 0 0 1 92 0v188"/>`).join("")}
+    <path ${S} d="M300 0v64"/><ellipse ${S} cx="300" cy="78" rx="48" ry="10"/><ellipse ${S} opacity=".5" cx="300" cy="92" rx="30" ry="6"/>
+    <path ${S} opacity=".35" d="M0 320h600M0 332h600"/></svg>`,
+  bar: `<svg class="scene" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+    <path ${S} d="M0 250h600"/><path ${S} opacity=".4" d="M0 262h600"/>
+    <path ${S} d="M390 140h84l-42 42z"/><path ${S} d="M432 182v62M408 244h48"/>
+    <rect ${S} x="140" y="164" width="38" height="80" rx="2"/><path ${S} d="M159 164v-28M150 136h18"/>
+    ${[90,180,270,360,450,520].map((x,i)=>`<circle ${S} opacity="${.16+i*.05}" cx="${x}" cy="56" r="${12+i%3*5}"/>`).join("")}</svg>`,
+  rooftop: `<svg class="scene" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+    <path ${S} d="M0 280h36v-64h28v-84h34v84h24v-124h40v124h20v-48h32v-68h16v-44h6v44h16v68h28v104h26v-90h38v-56h32v56h20v90h26v-146h42v146h28v-68h34v68h30v-38h44"/>
+    <path ${S} opacity=".45" d="M0 306h600"/>
+    <circle ${S} cx="490" cy="76" r="18" opacity=".65"/></svg>`,
+  cafe: `<svg class="scene" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+    <path ${S} d="M0 72h600"/>${Array.from({length:12},(_,i)=>`<path ${S} d="M${i*50} 72q25 32 50 0"/>`).join("")}
+    <path ${S} d="M260 236h80v18a40 40 0 0 1-80 0z"/><path ${S} d="M340 244a13 13 0 0 1 0 26"/><path ${S} d="M234 294h132"/>
+    <path ${S} opacity=".5" d="M284 218c-8-14 8-20 0-34M300 218c-8-14 8-20 0-34M316 218c-8-14 8-20 0-34"/></svg>`,
+  poolside: `<svg class="scene" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+    ${[225,248,272,296,320].map((y,i)=>`<path ${S} opacity="${.75-i*.1}" d="M0 ${y}q38 -10 75 0t75 0t75 0t75 0t75 0t75 0t75 0t75 0"/>`).join("")}
+    <path ${S} d="M90 202l85-54h85"/><path ${S} d="M124 180v22M218 148v54"/>
+    <circle ${S} cx="165" cy="74" r="26" opacity=".55"/></svg>`,
+  seaside: `<svg class="scene" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+    <path ${S} d="M0 202h600"/><path ${S} d="M220 202a80 80 0 0 1 160 0"/>
+    ${[238,268,302,338].map((y,i)=>`<path ${S} opacity="${.55-i*.09}" d="M0 ${y}q75 -12 150 0t150 0t150 0t150 0"/>`).join("")}</svg>`
+};
+
+/* ---------- Helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("kcfm:"+k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("kcfm:"+k, JSON.stringify(v)); }catch(e){} }
+};
+const fmtCache = {};
+function nowMin(tz){
+  const f = fmtCache[tz] || (fmtCache[tz] = new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}));
+  const p = f.formatToParts(new Date());
+  return (+p.find(x=>x.type==="hour").value % 24)*60 + (+p.find(x=>x.type==="minute").value);
+}
+const hhmm = m => String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function isOpen(r){
+  if(!r.hours) return true;
+  const [o,c]=r.hours, n=nowMin(r.tz);
+  return o<c ? (n>=o && n<c) : (n>=o || n<c);
+}
+function statusText(r){
+  if(!r.hours) return "24 Hours";
+  return isOpen(r) ? "Open · till "+hhmm(r.hours[1]) : "After hours · opens "+hhmm(r.hours[0]);
+}
+
+let lightingSync = store.get("lightSync", true);
+function daylight(tz){
+  if(!lightingSync) return 0.35; // Moody evening default when sync is off
+  const hr = nowMin(tz)/60;
+  return Math.max(0, Math.min(1, .5 + .62*Math.cos((hr-13.5)/12*Math.PI)));
+}
+
+function localeFrame(r, inner=""){
+  const imgSrc = r.image || `assets/rooms/${r.id}.jpg`;
+  return `<div class="locale-frame" style="--a:${r.a};--b:${r.b};--light:${daylight(r.tz).toFixed(2)}">
+    <div class="sky"></div>
+    <img class="ai-photo" src="${esc(imgSrc)}" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.remove()">
+    ${SCENES[r.type]}
+    <div class="window-glow"></div>
+    <div class="vignette"></div>
+    ${inner}
+  </div>`;
+}
+
+/* ---------- Elevator & Floor Navigation ---------- */
+let activeFloor = store.get("floor", "bar");
+const byId = id => ROOMS.find(r=>r.id===id);
+
+function selectFloor(floorId){
+  activeFloor = floorId;
+  store.set("floor", floorId);
+  const f = FLOORS.find(x=>x.id===floorId) || FLOORS[0];
+  $("#floorDial").textContent = f.num;
+  $("#floorEyebrow").textContent = `Floor ${f.num} · ${f.sub}`;
+  $("#floorHeading").innerHTML = `The <em>${esc(f.label)}</em>`;
+  $("#floorDesc").textContent = f.line;
+  renderElevator();
+  renderRoomsGrid();
+}
+
+function renderElevator(){
+  $("#floorList").innerHTML = FLOORS.map(f=>{
+    const count = ROOMS.filter(r=>r.type===f.id).length;
+    const on = f.id === activeFloor;
+    return `<button class="floor-btn ${on?"active":""}" data-floor="${f.id}">
+      <span class="floor-num">${f.num}</span>
+      <span class="floor-info"><b>${esc(f.label)}</b><span>${esc(f.sub)}</span></span>
+      <span class="floor-ct">${count}</span>
+    </button>`;
+  }).join("");
+  $("#floorList").querySelectorAll(".floor-btn").forEach(b=>b.onclick=()=>selectFloor(b.dataset.floor));
+
+  const openRooms = ROOMS.filter(isOpen);
+  const pick = openRooms[Math.floor(Date.now()/3.6e6) % openRooms.length] || ROOMS[0];
+  $("#conciergePick").innerHTML = `
+    <div class="eyebrow">Concierge Pick · ${hhmm(nowMin(pick.tz))} Local</div>
+    <b>RM ${pick.roomNo} · ${esc(pick.name)}</b>
+    <span>${esc(pick.city)} — ${esc(pick.sources[0].name)}</span>`;
+  $("#conciergePick").onclick = () => enter(pick);
+}
+
+function renderRoomsGrid(){
+  const list = ROOMS.filter(r=>r.type===activeFloor).sort((a,b)=>(isOpen(b)-isOpen(a)) || a.roomNo.localeCompare(b.roomNo));
+  $("#roomsGrid").innerHTML = list.map(r=>{
+    const open = isOpen(r);
+    const cur = engine.room && engine.room.id===r.id;
+    return `<button class="card ${open?"":"closed"} ${cur?"current":""}" data-id="${r.id}">
+      ${localeFrame(r, `
+        <div class="hud-top">
+          <span class="room-no">RM ${r.roomNo}</span>
+          <span class="local-clock">${hhmm(nowMin(r.tz))}</span>
+        </div>
+        <div class="hud-bot">
+          <span class="city-tag">${esc(r.city)}, ${esc(r.country)}</span>
+        </div>
+      `)}
+      <div class="card-body">
+        <h3>${esc(r.name)}</h3>
+        <div class="mood-line">${esc(r.mood)}</div>
+        <div class="station-line">
+          <span><span class="dot ${open?"":"off"}"></span>${esc(r.sources[0].name)}</span>
+          <span>${esc(statusText(r))}</span>
+        </div>
+      </div>
+    </button>`;
+  }).join("");
+  $("#roomsGrid").querySelectorAll(".card").forEach(c=>c.onclick=()=>enter(byId(c.dataset.id)));
+}
+
+/* =========================================================
+   Web Audio Engine + Acoustic Door-Ajar Ambience + Chimes
+   ========================================================= */
+const probe = new Audio(); probe.volume = .5;
+const CAN_VOL = Math.abs(probe.volume-.5) < .01;
+const NATIVE_HLS = !!probe.canPlayType("application/vnd.apple.mpegurl") && /Apple/.test(navigator.vendor||"");
+let hlsLoading = null;
+function loadHls(){
+  if(window.Hls) return Promise.resolve();
+  if(!hlsLoading) hlsLoading = new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=HLS_JS; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+  return hlsLoading;
+}
+
+let actx=null, bus=null, analyser=null, master=null, tbuf=null, fbuf=null;
+let ambientGain=null, ambientFilter=null;
+
+const engine = {
+  room:null, idx:0, state:"idle", cur:null, pending:null, attempt:0,
+  vol: store.get("vol", .8), muted: store.get("muted", false),
+  ajar: store.get("ajar", .25),
+  token:0, failed:new Set(), noCors:new Set(), timers:{}, note:""
+};
+
+function ensureCtx(){
+  if(!actx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    actx = new AC();
+    bus = actx.createGain();
+    analyser = actx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = .8;
+    master = actx.createGain();
+    bus.connect(analyser); analyser.connect(master); master.connect(actx.destination);
+    tbuf = new Float32Array(analyser.fftSize); fbuf = new Uint8Array(analyser.frequencyBinCount);
+
+    // Procedural Room-Tone Generator ("Door Ajar" atmosphere)
+    const bufSize = actx.sampleRate * 3;
+    const noiseBuf = actx.createBuffer(1, bufSize, actx.sampleRate);
+    const data = noiseBuf.getChannelData(0);
+    let lastOut = 0;
+    for(let i=0;i<bufSize;i++){
+      const white = Math.random()*2 - 1;
+      data[i] = (lastOut + (0.02 * white)) / 1.02; // warm Brownian room murmur
+      lastOut = data[i];
+      data[i] *= 2.8;
+    }
+    const noise = actx.createBufferSource();
+    noise.buffer = noiseBuf; noise.loop = true;
+    ambientFilter = actx.createBiquadFilter();
+    ambientFilter.type = "lowpass"; ambientFilter.frequency.value = 320;
+    ambientGain = actx.createGain();
+    ambientGain.gain.value = engine.ajar * 0.14;
+    noise.connect(ambientFilter); ambientFilter.connect(ambientGain); ambientGain.connect(master);
+    noise.start();
+
+    applyVolume(true);
+  }
+  if(actx.state !== "running") actx.resume().catch(()=>{});
+  return actx;
+}
+
+/* Subtle brass bell chime when stepping into a new room */
+function playHotelChime(){
+  const ac = ensureCtx();
+  if(!ac || engine.muted) return;
+  const now = ac.currentTime;
+  [880, 1318.5].forEach((freq, i)=>{
+    const osc = ac.createOscillator();
+    const g = ac.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now + i*0.14);
+    g.gain.setValueAtTime(0.0001, now + i*0.14);
+    g.gain.exponentialRampToValueAtTime(0.045, now + i*0.14 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + i*0.14 + 0.9);
+    osc.connect(g); g.connect(master);
+    osc.start(now + i*0.14); osc.stop(now + i*0.14 + 0.95);
+  });
+}
+
+function tuneAmbience(type){
+  if(!ambientFilter || !actx) return;
+  const freqMap = { lobby:240, bar:190, rooftop:480, cafe:620, poolside:410, seaside:340 };
+  ambientFilter.frequency.setTargetAtTime(freqMap[type] || 300, actx.currentTime, 0.4);
+}
+
+function makeEntry(useCors){
+  const el = new Audio();
+  el.preload = "none"; el.setAttribute("playsinline","");
+  const e = {el, gain:null, hls:null, cors:false, dead:false};
+  if(useCors && actx){
+    el.crossOrigin = "anonymous";
+    try{
+      const node = actx.createMediaElementSource(el);
+      e.gain = actx.createGain(); e.gain.gain.value = 0;
+      node.connect(e.gain); e.gain.connect(bus); e.cors = true;
+    }catch(err){ el.removeAttribute("crossorigin"); }
+  }
+  if(!e.cors){ el.muted = engine.muted; if(CAN_VOL) el.volume = 0; }
+  return e;
+}
+function killEntry(e){
+  if(!e || e.dead) return; e.dead = true;
+  const el = e.el; el.onplaying = el.onerror = el.onwaiting = el.onstalled = null;
+  if(e.hls){ try{ e.hls.destroy(); }catch(x){} e.hls = null; }
+  try{ el.pause(); }catch(x){}
+  el.removeAttribute("src"); try{ el.load(); }catch(x){}
+  if(e.gain){ try{ e.gain.disconnect(); }catch(x){} }
+}
+function rampEl(el, to, ms, done){
+  if(!CAN_VOL){ done && done(); return; }
+  const from = el.volume, t0 = performance.now();
+  (function step(t){
+    const k = Math.min(1,(t-t0)/ms), q = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+    el.volume = Math.max(0, Math.min(1, from + (to-from)*q));
+    if(k<1) requestAnimationFrame(step); else done && done();
+  })(t0);
+}
+function fade(e, to, ms, done){
+  if(e.gain){
+    const g = e.gain.gain, t = actx.currentTime;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(to, t + ms/1000);
+    if(done) setTimeout(done, ms + 60);
+  } else rampEl(e.el, to * (engine.muted ? 0 : engine.vol), ms, done);
+}
+function applyVolume(instant){
+  if(master){
+    const v = engine.muted ? 0 : engine.vol;
+    if(instant) master.gain.value = v; else master.gain.setTargetAtTime(v, actx.currentTime, .04);
+  }
+  [engine.cur, engine.pending].forEach(e=>{
+    if(e && !e.cors){ e.el.muted = engine.muted; if(CAN_VOL && e===engine.cur) e.el.volume = engine.vol; }
+  });
+}
+const bust = u => u + (u.includes("?") ? "&" : "?") + "_r=" + Date.now();
+function clearTimers(){ Object.values(engine.timers).forEach(clearTimeout); engine.timers = {}; }
+
+async function start(room, idx=0, opts={}){
+  clearTimers();
+  const tok = ++engine.token;
+  if(engine.room !== room){ engine.failed = new Set(); playHotelChime(); }
+  engine.room = room; engine.idx = idx; engine.state = "connecting";
+  engine.attempt = opts.attempt || 0;
+  if(!opts.keepNote) engine.note = "";
+  store.set("last", {id:room.id, idx});
+  const src = room.sources[idx];
+  const ac = ensureCtx();
+  tuneAmbience(room.type);
+  const useCors = !!ac && !engine.noCors.has(src.url);
+  if(engine.pending){ killEntry(engine.pending); engine.pending = null; }
+  const e = makeEntry(useCors); e.tok = tok;
+  engine.pending = e;
+  ui();
+
+  const el = e.el, url = opts.retry ? bust(src.url) : src.url;
+  try{
+    if(src.hls && !NATIVE_HLS){
+      await loadHls();
+      if(tok !== engine.token){ killEntry(e); return; }
+      if(window.Hls && Hls.isSupported()){
+        const hl = new Hls({liveSyncDurationCount:3, manifestLoadingMaxRetry:2, levelLoadingMaxRetry:2});
+        e.hls = hl;
+        hl.on(Hls.Events.ERROR, (ev,d)=>{ if(d.fatal) onErr(e); });
+        hl.loadSource(src.url); hl.attachMedia(el);
+      } else el.src = url;
+    } else el.src = url;
+  }catch(err){ onErr(e); return; }
+
+  el.onplaying = () => {
+    if(e.tok !== engine.token || e.dead) return;
+    clearTimeout(engine.timers.connect); clearTimeout(engine.timers.stall);
+    engine.state = "playing";
+    if(/^(Reconnecting|The signal dropped)/.test(engine.note)) engine.note = "";
+    if(engine.cur === e){ ui(); return; }
+    const old = engine.cur;
+    engine.cur = e; engine.pending = null;
+    if(old) fade(old, 0, 1600, ()=>killEntry(old));
+    fade(e, 1, 1600);
+    ui();
+  };
+  el.onwaiting = el.onstalled = () => {
+    if(e !== engine.cur || e.tok !== engine.token || engine.state !== "playing") return;
+    clearTimeout(engine.timers.stall);
+    engine.timers.stall = setTimeout(()=>onErr(e, true), 12000);
+  };
+  el.onerror = () => onErr(e);
+  engine.timers.connect = setTimeout(()=>{ if(e.tok===engine.token && engine.state==="connecting") onErr(e); }, 16000);
+
+  const p = el.play();
+  if(p && p.catch) p.catch(err=>{
+    if(e.tok !== engine.token) return;
+    if(err && err.name === "NotAllowedError"){
+      killEntry(e); engine.pending = null; clearTimers();
+      engine.state = "paused"; engine.note = "Press play to tune in."; ui();
+    } else if(!err || err.name !== "AbortError") onErr(e);
+  });
+}
+
+function onErr(e, stalled){
+  if(e.tok !== engine.token || e.dead) return;
+  const room = engine.room, src = room.sources[engine.idx];
+  clearTimers();
+  if(engine.attempt === 0){
+    const dropTap = e.cors && !stalled;
+    if(dropTap) engine.noCors.add(src.url);
+    engine.note = stalled ? "Signal dropped. Reconnecting…" : "Reconnecting…";
+    engine.timers.retry = setTimeout(()=>{ if(e.tok===engine.token) start(room, engine.idx, {attempt:1, retry:true, keepNote:true}); }, dropTap ? 50 : 1400);
+    engine.state = "connecting"; ui();
+    return;
+  }
+  engine.failed.add(engine.idx);
+  const alt = room.sources.findIndex((s,i)=>!engine.failed.has(i));
+  if(alt >= 0){
+    engine.note = `${src.name} unavailable — switched to ${room.sources[alt].name}.`;
+    start(room, alt, {keepNote:true});
+  } else {
+    killEntry(engine.cur); killEntry(engine.pending); engine.cur = engine.pending = null;
+    engine.state = "failed";
+    engine.note = `${src.name} isn't answering right now.`;
+    ui();
+  }
+}
+
+function pause(){
+  clearTimers(); engine.token++;
+  const cur = engine.cur;
+  if(engine.pending){ killEntry(engine.pending); engine.pending = null; }
+  if(cur){ fade(cur, 0, 450, ()=>killEntry(cur)); }
+  engine.cur = null; engine.state = "paused"; engine.note = ""; ui();
+}
+function toggle(){
+  if(!engine.room){ enter(ROOMS[0]); return; }
+  if(engine.state === "playing" || engine.state === "connecting") pause();
+  else { if(engine.state === "failed") engine.failed = new Set(); start(engine.room, engine.idx); }
+}
+function setVol(v){
+  engine.vol = v; store.set("vol", v);
+  if(v > 0 && engine.muted){ engine.muted = false; store.set("muted", false); }
+  applyVolume(); ui();
+}
+function setMuted(m){ engine.muted = m; store.set("muted", m); applyVolume(); ui(); }
+function nextSource(){
+  const r = engine.room; if(!r || r.sources.length < 2) return;
+  const i = (engine.idx + 1) % r.sources.length;
+  engine.failed.delete(i); start(r, i);
+}
+
+/* ---------- Live Waveform Visualizer ---------- */
+const viz = {N:160, prev:new Float32Array(160), amp:0, gainNorm:3, t0:performance.now(), live:false};
+function fit(canvas){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.round(canvas.clientWidth * dpr), hh = Math.round(canvas.clientHeight * dpr);
+  if(canvas.width !== w || canvas.height !== hh){ canvas.width = w; canvas.height = hh; }
+  return dpr;
+}
+function hexA(hex, a){ const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
+
+function sampleSignal(){
+  const N = viz.N, out = new Float32Array(N);
+  const live = !!(analyser && engine.cur && engine.cur.cors && engine.state === "playing");
+  viz.live = live;
+  const t = (performance.now() - viz.t0) / 1000;
+  if(live){
+    analyser.getFloatTimeDomainData(tbuf);
+    const step = tbuf.length / N; let peak = 0;
+    for(let i=0;i<N;i++){
+      let s = 0; const a = Math.floor(i*step), b = Math.floor((i+1)*step);
+      for(let j=a;j<b;j++) s += tbuf[j];
+      out[i] = s / (b-a); peak = Math.max(peak, Math.abs(out[i]));
+    }
+    const target = peak > .002 ? Math.min(7, .72/peak) : viz.gainNorm;
+    viz.gainNorm += (target - viz.gainNorm) * .04;
+    for(let i=0;i<N;i++) out[i] = Math.max(-1, Math.min(1, out[i]*viz.gainNorm));
+    viz.amp += (1 - viz.amp) * .08;
+  } else {
+    const moving = engine.state === "playing" || engine.state === "connecting";
+    viz.amp += ((moving ? .55 : .06) - viz.amp) * .03;
+    for(let i=0;i<N;i++){
+      const x = i/N;
+      out[i] = .35*Math.sin(x*14 + t*1.3) + .22*Math.sin(x*31 - t*2.1);
+    }
+  }
+  for(let i=0;i<N;i++){
+    const taper = Math.pow(Math.sin(Math.PI * i/(N-1)), 1.4);
+    viz.prev[i] += (out[i]*taper*viz.amp - viz.prev[i]) * (live ? .5 : .2);
+  }
+}
+
+function drawWave(canvas, colour){
+  const dpr = fit(canvas), g = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+  g.clearRect(0,0,W,H);
+  const pts = viz.prev, N = pts.length, mid = H/2, A = H*.42;
+  const path = (sign, yscale) => {
+    g.beginPath();
+    for(let i=0;i<N;i++){
+      const x = i/(N-1)*W, y = mid + sign*pts[i]*A*yscale;
+      if(i===0) g.moveTo(x,y);
+      else { const px=(i-1)/(N-1)*W, py=mid+sign*pts[i-1]*A*yscale; g.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2); }
+    }
+  };
+  g.globalCompositeOperation = "lighter";
+  path(-1,.55); g.strokeStyle = hexA(colour, .22); g.lineWidth = 1*dpr; g.stroke();
+  path(1,1); g.strokeStyle = hexA(colour, .95); g.lineWidth = 1.5*dpr;
+  g.shadowColor = hexA(colour, .7); g.shadowBlur = 14*dpr; g.stroke(); g.shadowBlur = 0;
+  g.globalCompositeOperation = "source-over";
+  g.fillStyle = hexA(colour, .14); g.fillRect(0, mid - .5*dpr, W, 1*dpr);
+}
+
+function drawMini(canvas, colour){
+  const dpr = fit(canvas), g = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+  g.clearRect(0,0,W,H);
+  const bars = 5, gap = 2*dpr, bw = (W - gap*(bars-1))/bars;
+  const t = performance.now()/1000;
+  g.fillStyle = colour;
+  for(let b=0;b<bars;b++){
+    let v = .35 + .3*Math.sin(t*2.4 + b*1.3);
+    if(viz.live){
+      analyser.getByteFrequencyData(fbuf);
+      v = fbuf[4 + b*12] / 255;
+    }
+    const hh = Math.max(1.5*dpr, v*H);
+    g.fillRect(b*(bw+gap), H-hh, bw, hh);
+  }
+}
+
+function vizLoop(){
+  requestAnimationFrame(vizLoop);
+  if(document.hidden) return;
+  const room = roomOpen || engine.room;
+  if(!room) return;
+  sampleSignal();
+  if(roomOpen) drawWave($("#wave"), roomOpen.b);
+  if(engine.state === "playing") drawMini($("#miniViz"), "#ebd098");
+  const cap = $("#waveCap");
+  if(roomOpen){
+    const here = engine.room === roomOpen;
+    cap.textContent = !here || engine.state === "idle" ? "" :
+      engine.state === "playing" ? (viz.live ? `Live Signal · ${roomOpen.sources[engine.idx].name}` : `Ambient Carrier · ${roomOpen.sources[engine.idx].name}`)
+      : engine.state === "connecting" ? "Tuning Frequency…" : "Standby";
+  }
+}
+
+/* ---------- UI & Room View ---------- */
+const ICON = {
+  play:'<path d="M4 2l10 6-10 6z" fill="currentColor"/>',
+  pause:'<path d="M4 2h3v12H4zM9 2h3v12H9z" fill="currentColor"/>',
+  wait:'<circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-dasharray="4 3"><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="2s" repeatCount="indefinite"/></circle>',
+  vol:'<path d="M2 7h3l4-3v10l-4-3H2z" fill="none" stroke="currentColor"/><path d="M12 6.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor"/>',
+  mute:'<path d="M2 7h3l4-3v10l-4-3H2z" fill="none" stroke="currentColor"/><path d="M12 7l4 4M16 7l-4 4" stroke="currentColor"/>'
+};
+
+function ui(){
+  const r = engine.room, st = engine.state, src = r ? r.sources[engine.idx] : null;
+  document.body.classList.toggle("playing", st === "playing");
+  $("#playIcon").innerHTML = st==="playing" ? ICON.pause : st==="connecting" ? ICON.wait : ICON.play;
+  $("#muteIcon").innerHTML = engine.muted || engine.vol===0 ? ICON.mute : ICON.vol;
+  $("#vol").value = Math.round((engine.muted ? 0 : engine.vol)*100);
+  $("#vol").style.setProperty("--v", (engine.muted ? 0 : engine.vol*100) + "%");
+
+  if(r){
+    $("#keyRoomNum").textContent = r.roomNo;
+    $("#npTitle").textContent = `${r.name} · ${r.city}`;
+    $("#npSubText").textContent = st==="playing" ? `${src.name} (${hhmm(nowMin(r.tz))})`
+      : st==="connecting" ? (engine.note || `Tuning ${src.name}…`)
+      : st==="failed" ? `Unavailable · ${src.name}` : `Paused · ${src.name}`;
+    $("#srcBtn").hidden = r.sources.length < 2;
+  }
+  if(roomOpen) renderRoomSources();
+  renderRoomsGrid();
+}
+
+let roomOpen = null, idleT = null;
+function enter(r){
+  if(!r) return;
+  if(activeFloor !== r.type) selectFloor(r.type);
+  openRoom(r);
+  const busy = engine.room === r && (engine.state === "playing" || engine.state === "connecting");
+  if(!busy) start(r, engine.room === r ? engine.idx : 0);
+}
+
+function openRoom(r){
+  roomOpen = r;
+  const el = $("#room");
+  $("#roomBg").innerHTML = localeFrame(r);
+  el.style.setProperty("--b", r.b);
+  $("#roomKeyTag").textContent = `KEYCARD · RM ${r.roomNo}`;
+  $("#roomWhere").textContent = `${r.city}, ${r.country} · ${statusText(r)}`;
+  $("#roomName").textContent = r.name;
+  $("#roomBlurb").textContent = r.blurb;
+  const fl = FLOORS.find(x=>x.id===r.type);
+  $("#ajarDesc").textContent = fl ? fl.ambient : "Blends room tone into the stream.";
+  $("#roomClock").textContent = hhmm(nowMin(r.tz));
+  viz.prev.fill(0);
+  renderRoomSources();
+  el.classList.add("show"); el.setAttribute("aria-hidden","false");
+  document.documentElement.style.overflow = "hidden";
+  poke();
+}
+
+function closeRoom(){
+  roomOpen = null;
+  const el = $("#room"); el.classList.remove("show","ambient"); el.setAttribute("aria-hidden","true");
+  document.documentElement.style.overflow = "";
+}
+
+function renderRoomSources(){
+  const r = roomOpen; if(!r) return;
+  const here = engine.room === r;
+  $("#roomNotice").textContent = (here && engine.note) ? engine.note : "";
+  $("#roomSources").innerHTML = `<div class="eyebrow" style="margin-bottom:8px">In-Room Broadcast</div>` + r.sources.map((s,i)=>{
+    const on = here && engine.idx === i, bad = here && engine.failed.has(i);
+    const st = on ? ({playing:"On Air",connecting:"Tuning",paused:"Paused",failed:"Offline"}[engine.state] || "") : bad ? "Offline" : "Select";
+    return `<button class="src ${on?"on":""}" data-i="${i}"><span class="rad"></span>
+      <span class="n">${esc(s.name)}<small>${esc(s.place)}</small></span>
+      <span class="s ${bad?"bad":""}">${st}</span></button>`;
+  }).join("");
+  $("#roomSources").querySelectorAll(".src").forEach(b=>b.onclick=()=>{
+    const i = +b.dataset.i;
+    engine.failed.delete(i); start(r, i);
+  });
+}
+
+function stepRoomOnFloor(dir){
+  const cur = roomOpen || engine.room;
+  const list = ROOMS.filter(r=>r.type === (cur ? cur.type : activeFloor));
+  if(!list.length) return;
+  const idx = cur ? list.findIndex(r=>r.id===cur.id) : -1;
+  const next = list[(idx + dir + list.length) % list.length];
+  enter(next);
+}
+
+function poke(){
+  const el = $("#room"); el.classList.remove("ambient");
+  clearTimeout(idleT);
+  idleT = setTimeout(()=>{ if(roomOpen) el.classList.add("ambient"); }, 22000);
+}
+
+/* ---------- Event Listeners ---------- */
+$("#playBtn").onclick = toggle;
+$("#muteBtn").onclick = ()=>setMuted(!engine.muted);
+$("#vol").oninput = e=>setVol(e.target.value/100);
+$("#srcBtn").onclick = nextSource;
+$("#npOpen").onclick = ()=>{ if(engine.room) openRoom(engine.room); else enter(ROOMS[0]); };
+$("#roomBack").onclick = closeRoom;
+$("#prevRoomBtn").onclick = ()=>stepRoomOnFloor(-1);
+$("#nextRoomBtn").onclick = ()=>stepRoomOnFloor(1);
+$("#fsBtn").onclick = ()=>{ const d = document.documentElement; if(document.fullscreenElement) document.exitFullscreen(); else d.requestFullscreen?.().catch(()=>{}); };
+
+$("#ajarSlider").oninput = e => {
+  const v = e.target.value / 100;
+  engine.ajar = v; store.set("ajar", v);
+  $("#ajarVal").textContent = Math.round(v*100) + "%";
+  e.target.style.setProperty("--v", (v*100) + "%");
+  if(ambientGain && actx) ambientGain.gain.setTargetAtTime(v * 0.14, actx.currentTime, 0.05);
+};
+
+$("#lightSyncBtn").onclick = () => {
+  lightingSync = !lightingSync;
+  store.set("lightSync", lightingSync);
+  $("#lightSyncBtn").setAttribute("aria-pressed", lightingSync ? "true" : "false");
+  renderRoomsGrid();
+  if(roomOpen) $("#roomBg").innerHTML = localeFrame(roomOpen);
+};
+
+["mousemove","touchstart","keydown"].forEach(ev=>$("#room").addEventListener(ev, poke, {passive:true}));
+
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName === "INPUT") return;
+  if(e.code === "Space"){ e.preventDefault(); toggle(); }
+  else if(e.key === "m" || e.key === "M") setMuted(!engine.muted);
+  else if(e.key === "Escape" && roomOpen) closeRoom();
+  else if(e.key === "ArrowUp" || e.key === "ArrowDown"){
+    e.preventDefault();
+    const idx = FLOORS.findIndex(f=>f.id===activeFloor);
+    const next = FLOORS[(idx + (e.key==="ArrowDown"?1:-1) + FLOORS.length) % FLOORS.length];
+    selectFloor(next.id);
+  }
+  else if(e.key === "ArrowLeft" || e.key === "ArrowRight"){
+    e.preventDefault();
+    stepRoomOnFloor(e.key === "ArrowRight" ? 1 : -1);
+  }
+});
+
+function clockTick(){
+  $("#yourTime").textContent = new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());
+  if(roomOpen) $("#roomClock").textContent = hhmm(nowMin(roomOpen.tz));
+}
+setInterval(()=>{ clockTick(); renderRoomsGrid(); }, 15000);
+
+$("#lightSyncBtn").setAttribute("aria-pressed", lightingSync ? "true" : "false");
+$("#ajarSlider").value = Math.round(engine.ajar*100);
+$("#ajarSlider").style.setProperty("--v", Math.round(engine.ajar*100) + "%");
+$("#ajarVal").textContent = Math.round(engine.ajar*100) + "%";
+
+selectFloor(activeFloor);
+clockTick();
+ui();
+vizLoop();
+</script>
+</body>
+</html>
